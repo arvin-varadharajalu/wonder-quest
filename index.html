@@ -64,6 +64,10 @@ main { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; display: flex;
 .stars svg { width: 24px; height: 24px; fill: var(--sun); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
 
 /* ── home ── */
+.seg { display: flex; border: 3px solid var(--ink); border-radius: 99px; background: var(--card); overflow: hidden; }
+.seg button { padding: 6px 18px; font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.seg button:focus-visible { outline-offset: -6px; outline-color: var(--sun); }
 .level { padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
 .level b { font-family: var(--font-display); font-size: 22px; }
 .level small { color: var(--soft); font-size: 14px; }
@@ -187,7 +191,7 @@ const bank = rows => () => { const r = pick(rows); return mc(r[0], r[1], r.slice
 
 /* ════════ saved progress (this device only) ════════ */
 const KEY = 'wonder-quest-v1';
-let store = { stars: 0, subj: {}, facts: {}, clockBest: 0, sound: true, table: 2 };
+let store = { stars: 0, subj: {}, facts: {}, clockBest: 0, sound: true, table: 2, year: 2 };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') store = { ...store, ...s }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
 
@@ -317,7 +321,37 @@ const POS = [
   ['adjective (a describing word)', [['sparkly', 'sing', 'river', 'under'], ['enormous', 'elephant', 'stomp', 'loudly'], ['gentle', 'breeze', 'blow', 'softly'], ['spiky', 'cactus', 'grow', 'slowly']]],
   ['adverb (it tells how something is done)', [['quietly', 'mouse', 'creep', 'small'], ['bravely', 'knight', 'fight', 'strong'], ['carefully', 'ladder', 'climb', 'tall']]]
 ];
+// the long way, the contraction, then three wrong ways to write it
+const CONTR = [
+  ['do not', 'don’t', 'dont', 'do’nt', 'don,t'], ['I am', 'I’m', 'Im', 'I’am', 'Iam'], ['cannot', 'can’t', 'cant', 'ca’nt', 'cann’t'],
+  ['we will', 'we’ll', 'well', 'wel’l', 'we’l'], ['they are', 'they’re', 'their', 'there', 'theyr’e'], ['it is', 'it’s', 'its', 'its’', 'i’ts'],
+  ['you are', 'you’re', 'your', 'youre', 'yo’ure'], ['will not', 'won’t', 'willn’t', 'wont', 'wo’nt'], ['should not', 'shouldn’t', 'shouldnt', 'should’nt', 'shouldn,t'],
+  ['could have', 'could’ve', 'could of', 'couldve', 'could’of'], ['I would', 'I’d', 'Id', 'I’ld', 'I’wd'], ['she is', 'she’s', 'shes', 'she’is', 'shes’'],
+  ['we are', 'we’re', 'were', 'we’ar', 'wer’e'], ['did not', 'didn’t', 'didnt', 'did’nt', 'didn,t'], ['I have', 'I’ve', 'Ive', 'I’hv', 'Iv’e'],
+  ['let us', 'let’s', 'lets', 'lets’', 'le’ts'], ['who is', 'who’s', 'whose', 'whos', 'who’is'], ['they will', 'they’ll', 'theyll', 'they’l', 'theyl’l'],
+  ['is not', 'isn’t', 'isnt', 'is’nt', 'isn,t'], ['does not', 'doesn’t', 'doesnt', 'does’nt', 'dosen’t'], ['would not', 'wouldn’t', 'wouldnt', 'would’nt', 'woudn’t'],
+  ['that is', 'that’s', 'thats', 'that’is', 'thats’'], ['have not', 'haven’t', 'havent', 'have’nt', 'havn’t'], ['he will', 'he’ll', 'hell', 'he’l', 'hel’l']
+];
 const ENGLISH = [
+  // contractions three ways: shorten it, stretch it back out, and use it in a sentence
+  () => { const w = pick(CONTR); return mc(`What is the short way to write “${w[0]}”?`, w[1], w.slice(2), `The apostrophe goes where letters are left out: ${w[0]} → ${w[1]}.`); },
+  () => { const w = pick(CONTR); return mc(`What does “${w[1]}” stand for?`, w[0], others(CONTR.map(x => x[0]), w[0]), `${w[1]} is short for “${w[0]}”.`); },
+  bank([
+    ['Choose the right word:  ___ raining outside.', 'It’s', 'Its', 'Its’', 'Is', '“It’s” is short for “it is”.'],
+    ['Choose the right word:  ___ my best friend.', 'You’re', 'Your', 'Youre', 'Yore', '“You’re” is short for “you are”.'],
+    ['Choose the right word:  I think ___ late for the bus.', 'we’re', 'were', 'where', 'wear', '“We’re” is short for “we are”.'],
+    ['Choose the right word:  ___ bag is this?', 'Whose', 'Who’s', 'Whos', 'Who is', '“Who’s” means “who is”. For belonging, we write “whose”.'],
+    ['Choose the right word:  I ___ find my shoes anywhere.', 'can’t', 'cant', 'ca’nt', 'cannt'],
+    ['Choose the right word:  She ___ like broccoli.', 'doesn’t', 'don’t', 'doesnt', 'does’nt', 'We say “she does not”, so the short way is “doesn’t”.'],
+    ['Choose the right word:  ___ go to the park after lunch.', 'Let’s', 'Lets', 'Lets’', 'Let’us', '“Let’s” is short for “let us”.'],
+    ['Choose the right word:  I should ___ brought an umbrella.', 'have', 'of', 'off', 'has', '“Should’ve” sounds like “should of”, but it is short for “should have”.'],
+    ['Choose the right word:  ___ going to win the match.', 'They’re', 'Their', 'There', 'Theyre', '“They’re” is short for “they are”.'],
+    ['Choose the right word:  The bird hurt ___ wing.', 'its', 'it’s', 'its’', 'it is', 'The wing belongs to the bird, so there is no apostrophe.'],
+    ['Which letter has been left out of “didn’t”?', 'o', 'i', 'n', 'a', 'did not → didn’t. The apostrophe replaces the “o”.'],
+    ['Which letter has been left out of “I’m”?', 'a', 'i', 'm', 'e', 'I am → I’m. The apostrophe replaces the “a”.'],
+    ['Which letters have been left out of “we’ll”?', 'wi', 'll', 'we', 'il', 'we will → we’ll. The apostrophe replaces “wi”.'],
+    ['Which letters have been left out of “I’ve”?', 'ha', 've', 'av', 'he', 'I have → I’ve. The apostrophe replaces “ha”.']
+  ]),
   () => { const w = pick(SPELL); return mc('Which one is spelled correctly?', w[0], w.slice(1)); },
   () => { const w = pick(SPELL); return canSpeak ? mc('Listen, then choose the right spelling.', w[0], w.slice(1), null, { say: w[0] }) : mc('Which one is spelled correctly?', w[0], w.slice(1)); },
   () => { const w = pick(OPP); return mc(`Which word is the opposite of “${w[0]}”?`, w[1], w.slice(2)); },
@@ -349,10 +383,6 @@ const ENGLISH = [
     ['Which word comes first in the dictionary?', 'cat', 'cow', 'cup', 'dog'],
     ['Which word comes first in the dictionary?', 'bread', 'brick', 'broom', 'brush', 'They all start with “br”, so look at the third letter: e comes before i, o and u.'],
     ['Which word comes first in the dictionary?', 'sand', 'sea', 'ship', 'sun'],
-    ['What is the short way to write “do not”?', 'don’t', 'dont', 'do’nt', 'don,t'],
-    ['What is the short way to write “I am”?', 'I’m', 'Im', 'I’am', 'Iam'],
-    ['What is the short way to write “cannot”?', 'can’t', 'cant', 'ca’nt', 'cann’t'],
-    ['What is the short way to write “we will”?', 'we’ll', 'well', 'wel’l', 'we’l'],
     ['What does “enormous” mean?', 'very big', 'very small', 'very fast', 'very cold'],
     ['What does “ancient” mean?', 'very old', 'very new', 'very loud', 'very far away'],
     ['What does “exhausted” mean?', 'very tired', 'very happy', 'very hungry', 'very cold'],
@@ -503,16 +533,178 @@ const PUZZLES = [
     return mc('Which one comes next in the pattern?', a, others(['🔴', '🔵', '🔺', '🟦', '🟡', '🟢', '⭐', '🌙', '☀️', '🟪', '🟧'], a), null, { big: seq.join('') + ' ?', pattern: true, flags: true }); }
 ];
 
+/* ════════ Year 3 extras ════════ */
+const MATHS3 = [
+  () => { const a = rint(120, 560), b = rint(110, 399); return num(`${a} + ${b} =`, a + b, null, { eq: true }); },
+  () => { const a = rint(400, 999), b = rint(110, a - 100 > 399 ? 399 : a - 100); return num(`${a} − ${b} =`, a - b, null, { eq: true }); },
+  () => { const d = rint(1, 9), place = R(3), rest = [rint(1, 9), rint(0, 9), rint(0, 9), rint(0, 9)]; const idx = place;  // 0 thousands, 1 hundreds, 2 tens
+    let digits; do { digits = [rint(1, 9), rint(0, 9), rint(0, 9), rint(0, 9)]; digits[idx] = d; } while (digits.filter(x => x === d).length !== 1);
+    const val = d * [1000, 100, 10][idx], n = digits.join('');
+    return mc(`In the number ${n[0]},${n.slice(1)}, what is the value of the ${d}?`, val, [d * 1000, d * 100, d * 10, d].filter(v => v !== val).slice(0, 3), `The ${d} is in the ${['thousands', 'hundreds', 'tens'][idx]} place.`); },
+  () => { let n; do { n = rint(12, 98); } while (n % 10 === 0); const r = Math.round(n / 10) * 10; return num(`Round ${n} to the nearest 10.`, r, `${n} is between ${Math.floor(n / 10) * 10} and ${Math.floor(n / 10) * 10 + 10}. It is closer to ${r}.`); },
+  () => { let n; do { n = rint(120, 980); } while (n % 100 === 0 || n % 100 === 50); const r = Math.round(n / 100) * 100; return num(`Round ${n} to the nearest 100.`, r); },
+  () => { const a = pick([2, 3, 4, 5, 10]), b = rint(2, 10); return num(`${a * b} ÷ ${a} =`, b, `${a} × ${b} = ${a * b}, so ${a * b} ÷ ${a} = ${b}`, { eq: true }); },
+  () => { const [w, d] = pick([['one third', 3], ['one fifth', 5], ['one tenth', 10], ['one quarter', 4], ['one eighth', 8]]), k = rint(2, 6); return num(`What is ${w} of ${d * k}?`, k, `Split ${d * k} into ${d} equal groups: ${k} in each.`); },
+  () => { const price = pick([150, 250, 350, 450, 120, 280, 360]), paid = price < 200 ? 200 : 500; const f = c => '$' + (c / 100).toFixed(2); return num(`A drink costs ${f(price)}. You pay ${f(paid)}. How many cents change do you get?`, paid - price, `${f(paid)} − ${f(price)} = ${f(paid - price)}, which is ${paid - price} cents.`); },
+  () => { const h = rint(1, 11), m1 = pick([5, 10, 15, 20]), gap = pick([15, 20, 25, 35]); return num(`How many minutes is it from ${h}:${String(m1).padStart(2, '0')} to ${h}:${m1 + gap}?`, gap, `${m1 + gap} − ${m1} = ${gap} minutes`); },
+  () => { const g = rint(2, 5), e = pick([3, 4, 5, 10]), x = rint(2, 9), [c, t] = pick(THINGS); return num(`${pick(NAMES)} has ${g} ${c} with ${e} ${t} in each, and ${x} more ${t} on the table. How many ${t} altogether?`, g * e + x, `${g} × ${e} = ${g * e}, then ${g * e} + ${x} = ${g * e + x}`); },
+  () => { const l = rint(4, 12), w = rint(2, l - 1); return num(`A rectangle is ${l} cm long and ${w} cm wide. How many centimetres is it all the way around?`, 2 * (l + w), `${l} + ${w} + ${l} + ${w} = ${2 * (l + w)} cm. This is called the perimeter.`); },
+  () => { const n = rint(1, 8) * 1000 + rint(1, 9) * 100 + rint(0, 9) * 10, d = pick([100, 1000]), up = n + d < 9999 && R(2); return num(`What is ${d} ${up ? 'more' : 'less'} than ${String(n)[0]},${String(n).slice(1)}?`, n + (up ? d : -d)); },
+  () => { const h = rint(2, 5); return num(`How many minutes are in ${h} hours?`, h * 60, `${h} × 60 = ${h * 60}`); },
+  bank([
+    ['Which fraction is the biggest?', 'one half', 'one third', 'one quarter', 'one fifth', 'The fewer equal pieces you cut something into, the bigger each piece is.'],
+    ['Which fraction is the smallest?', 'one tenth', 'one half', 'one third', 'one quarter'],
+    ['How many quarters make one whole?', '4', '2', '3', '8'],
+    ['Two quarters are the same as…', 'one half', 'one third', 'one whole', 'one eighth'],
+    ['How many faces does a cube have?', '6', '4', '8', '12'],
+    ['How many edges does a cube have?', '12', '6', '8', '10'],
+    ['How many corners does a cube have?', '8', '4', '6', '12'],
+    ['Which of these has a right angle at every corner?', 'A square', 'A circle', 'A triangle with equal sides', 'An oval'],
+    ['How many seconds are in one minute?', '60', '30', '100', '24'],
+    ['How many weeks are in one year?', '52', '12', '48', '365'],
+    ['Which is the best unit for measuring the length of a pencil?', 'Centimetres', 'Kilometres', 'Litres', 'Kilograms'],
+    ['Which is the best unit for measuring how heavy a dog is?', 'Kilograms', 'Centimetres', 'Litres', 'Minutes'],
+    ['If you roll a normal dice, which number is impossible?', '7', '1', '4', '6']
+  ])
+];
+const SPELL3 = [
+  ['necessary', 'neccessary', 'necesary', 'neccesary'], ['separate', 'seperate', 'separete', 'sepparate'], ['definitely', 'definately', 'definitly', 'defanitely'],
+  ['beginning', 'begining', 'beggining', 'beginnning'], ['although', 'allthough', 'althogh', 'altho'], ['knowledge', 'knowlege', 'nowledge', 'knoledge'],
+  ['disappear', 'dissapear', 'disapear', 'dissappear'], ['calendar', 'calender', 'calandar', 'kalendar'], ['weird', 'wierd', 'weerd', 'weard'],
+  ['receive', 'recieve', 'receeve', 'recive'], ['minute', 'minit', 'minuet', 'minnute'], ['special', 'speshal', 'specal', 'spechial'],
+  ['experiment', 'experament', 'expirement', 'experimant'], ['through', 'thru', 'throgh', 'thruogh'], ['breathe', 'breeth', 'breathh', 'breethe'],
+  ['question', 'queston', 'kwestion', 'questian'], ['island', 'iland', 'ilsand', 'islend'], ['probably', 'probly', 'probaly', 'probabley'],
+  ['interesting', 'intresting', 'interisting', 'intersting'], ['excellent', 'exellent', 'excelent', 'excellant']
+];
+const ENGLISH3 = [
+  () => { const w = pick(SPELL3); return mc('Which one is spelled correctly?', w[0], w.slice(1)); },
+  () => { const w = pick(SPELL3); return canSpeak ? mc('Listen, then choose the right spelling.', w[0], w.slice(1), null, { say: w[0] }) : mc('Which one is spelled correctly?', w[0], w.slice(1)); },
+  bank([
+    ['Which beginning (prefix) makes “happy” mean “not happy”?', 'un-', 're-', 'pre-', 'mis-'],
+    ['In “rewrite”, what does “re-” mean?', 'again', 'not', 'before', 'wrongly'],
+    ['In “preheat”, what does “pre-” mean?', 'before', 'again', 'not', 'after'],
+    ['In “misspell”, what does “mis-” mean?', 'wrongly', 'again', 'before', 'very'],
+    ['Which ending (suffix) turns “care” into a word meaning “without care”?', '-less', '-ful', '-ly', '-ness'],
+    ['Which ending turns “hope” into a word meaning “full of hope”?', '-ful', '-less', '-ing', '-er'],
+    ['Add “-ing” to “run”.', 'running', 'runing', 'runnning', 'runeing', 'Double the last letter after a short vowel.'],
+    ['Add “-ing” to “make”.', 'making', 'makeing', 'makking', 'makin', 'Drop the “e” before adding “-ing”.'],
+    ['Add “-ed” to “carry”.', 'carried', 'carryed', 'carred', 'caried', 'Change the “y” to “i” before adding “-ed”.'],
+    ['Add “-est” to “happy”.', 'happiest', 'happyest', 'happest', 'happiesst', 'Change the “y” to “i” before adding “-est”.'],
+    ['One city, two ___.', 'cities', 'citys', 'cityes', 'citties'],
+    ['Choose the best joining word:  I wore a coat ___ it was cold.', 'because', 'but', 'or', 'so'],
+    ['Choose the best joining word:  I wanted to play outside, ___ it was raining.', 'but', 'because', 'so', 'or'],
+    ['Choose the best joining word:  It was raining, ___ I took an umbrella.', 'so', 'but', 'because', 'or'],
+    ['Choose the best joining word:  Would you like an apple ___ a pear?', 'or', 'so', 'because', 'but'],
+    ['Which sentence uses speech marks correctly?', '“Come here,” said Mum.', 'Come here, “said Mum.”', '“Come here, said Mum.”', 'Come “here,” said Mum.', 'Speech marks go around the words that are spoken.'],
+    ['Which sentence uses speech marks correctly?', '“Can I come too?” asked Ben.', '“Can I come too? asked Ben.”', 'Can I come too? “asked Ben.”', '“Can I come too” asked? Ben.'],
+    ['Which sentence is about the future?', 'I will visit Grandma tomorrow.', 'I visited Grandma.', 'I am visiting Grandma.', 'I visit Grandma every week.'],
+    ['Which sentence is about the past?', 'We walked to school.', 'We walk to school.', 'We will walk to school.', 'We are walking to school.'],
+    ['Which sentence is a command?', 'Close the door.', 'Is the door closed?', 'The door is closed.', 'What a big door!'],
+    ['Which sentence is a question?', 'Where did the cat go?', 'The cat went outside.', 'Find the cat.', 'What a fluffy cat!'],
+    ['This box is ___ than that one.', 'heavier', 'heavyer', 'more heavy', 'heaviest'],
+    ['She is the ___ runner in the class.', 'fastest', 'faster', 'most fast', 'fastestest'],
+    ['good, better, ___', 'best', 'goodest', 'bestest', 'more better'],
+    ['bad, worse, ___', 'worst', 'baddest', 'worstest', 'worser'],
+    ['Which word is a proper noun (a special name)?', 'Perth', 'city', 'river', 'school', 'Proper nouns start with a capital letter.'],
+    ['A group of sheep is called a ___.', 'flock', 'pack', 'school', 'swarm'],
+    ['A group of fish is called a ___.', 'school', 'flock', 'herd', 'pack'],
+    ['A group of bees is called a ___.', 'swarm', 'flock', 'herd', 'school'],
+    ['Choose the right word:  Mia lost ___ hat.', 'her', 'she', 'hers', 'he'],
+    ['Choose the right word:  Ben and I went to the park. ___ had fun.', 'We', 'Us', 'Our', 'Them'],
+    ['A bone belongs to one dog. Which is correct?', 'the dog’s bone', 'the dogs bone', 'the dogs’ bone', 'the dog bone’s'],
+    ['What does “reluctant” mean?', 'not wanting to do something', 'very excited', 'very tired', 'very hungry'],
+    ['What does “peculiar” mean?', 'strange', 'ordinary', 'pretty', 'tiny'],
+    ['What does “observe” mean?', 'watch carefully', 'run away', 'eat quickly', 'fall asleep'],
+    ['What does “annual” mean?', 'happening every year', 'happening every day', 'happening every week', 'happening only once'],
+    ['What does “predict” mean?', 'say what you think will happen', 'remember what happened', 'copy someone', 'forget something'],
+    ['What does “habitat” mean?', 'the place where an animal lives', 'the food an animal eats', 'a baby animal', 'an animal’s footprint'],
+    ['What does “fortunate” mean?', 'lucky', 'sad', 'angry', 'late'],
+    ['What does “collide” mean?', 'crash together', 'float apart', 'melt slowly', 'grow bigger'],
+    ['Which word is the opposite of “generous”?', 'selfish', 'kind', 'giving', 'friendly'],
+    ['Which word is the opposite of “increase”?', 'decrease', 'grow', 'add', 'rise'],
+    ['Which word is the opposite of “victory”?', 'defeat', 'win', 'prize', 'success'],
+    ['Which word means almost the same as “purchase”?', 'buy', 'sell', 'lose', 'borrow'],
+    ['Which word means almost the same as “assist”?', 'help', 'stop', 'watch', 'leave'],
+    ['Which word means almost the same as “reply”?', 'answer', 'ask', 'shout', 'whisper']
+  ])
+];
+const GEO3 = [bank([
+  ['Which of these countries is a near neighbour of Australia?', 'Indonesia', 'Brazil', 'Egypt', 'Canada'],
+  ['Which of these is a territory, not a state?', 'Northern Territory', 'Tasmania', 'Victoria', 'Queensland'],
+  ['Canberra is in which part of Australia?', 'Australian Capital Territory', 'New South Wales', 'Victoria', 'Northern Territory'],
+  ['Who are the traditional owners of the land around Perth?', 'The Noongar people', 'The Yolngu people', 'The Arrernte people', 'The Wiradjuri people'],
+  ['Which half of the world is Australia in?', 'The Southern Hemisphere', 'The Northern Hemisphere', 'The Arctic', 'The Western Hemisphere only'],
+  ['Which line divides the Earth into a northern half and a southern half?', 'The equator', 'The coastline', 'The horizon', 'The border'],
+  ['What is the weather usually like near the equator?', 'Hot', 'Icy', 'Snowy', 'Freezing'],
+  ['Which of these towns is in Western Australia?', 'Broome', 'Cairns', 'Geelong', 'Newcastle'],
+  ['Which small marsupial is Rottnest Island famous for?', 'The quokka', 'The koala', 'The wombat', 'The platypus'],
+  ['Which ocean is on the east side of Australia?', 'Pacific Ocean', 'Indian Ocean', 'Atlantic Ocean', 'Arctic Ocean'],
+  ['Which season is it in Perth in December?', 'Summer', 'Winter', 'Autumn', 'Spring'],
+  ['Which season is it in Perth in July?', 'Winter', 'Summer', 'Spring', 'Autumn'],
+  ['Which state is next to Western Australia?', 'South Australia', 'Queensland', 'Victoria', 'Tasmania'],
+  ['Which country is New Zealand’s nearest big neighbour?', 'Australia', 'Japan', 'India', 'Canada'],
+  ['Which of these is a man-made feature, not a natural one?', 'A bridge', 'A river', 'A mountain', 'A beach'],
+  ['What does a map’s key (legend) tell you?', 'What the symbols mean', 'How old the map is', 'Who drew the map', 'What the weather is'],
+  ['Which direction is halfway between north and east?', 'North-east', 'South-west', 'North-west', 'South-east'],
+  ['Which is the biggest city in Western Australia?', 'Perth', 'Broome', 'Albany', 'Kalgoorlie']
+])];
+const SCIENCE3 = [bank([
+  ['Which of these is a living thing?', 'A mushroom', 'A rock', 'A cloud', 'A river'],
+  ['Which of these was once part of a living thing?', 'A wooden table', 'A glass bottle', 'An iron nail', 'A stone'],
+  ['Animals with a backbone are called…', 'vertebrates', 'invertebrates', 'insects', 'reptiles'],
+  ['Which of these animals has no backbone?', 'A worm', 'A frog', 'A bird', 'A fish'],
+  ['Heat moves from…', 'warmer things to cooler things', 'cooler things to warmer things', 'big things to small things', 'wet things to dry things'],
+  ['Which spoon gets hot fastest in a cup of hot water?', 'A metal spoon', 'A wooden spoon', 'A plastic spoon', 'They all stay cold', 'Metal is a good conductor of heat.'],
+  ['Which material is best at keeping you warm?', 'Wool', 'Metal', 'Glass', 'Paper', 'Wool is a good insulator.'],
+  ['What happens to chocolate when you heat it?', 'It melts', 'It freezes', 'It evaporates', 'It gets harder'],
+  ['What is it called when a liquid turns into a solid?', 'Freezing', 'Melting', 'Evaporating', 'Boiling'],
+  ['What is it called when a solid turns into a liquid?', 'Melting', 'Freezing', 'Evaporating', 'Condensing'],
+  ['Why do water drops form on the outside of a cold glass?', 'Condensation', 'Evaporation', 'Melting', 'Freezing', 'Water vapour in the air cools down and turns back into liquid.'],
+  ['How long does the Earth take to spin around once?', '24 hours', '1 hour', '7 days', '365 days'],
+  ['The Earth spins around an imaginary line called its…', 'axis', 'equator', 'orbit', 'horizon'],
+  ['Why does the Sun seem to move across the sky?', 'The Earth is spinning', 'The Sun circles the Earth', 'The clouds push it', 'The Moon pulls it'],
+  ['When it is daytime in Perth, what is it on the opposite side of the Earth?', 'Night', 'Also day', 'Sunset everywhere', 'Winter'],
+  ['Which is the biggest?', 'The Sun', 'The Earth', 'The Moon', 'Australia'],
+  ['Where does the Sun set?', 'In the west', 'In the east', 'In the north', 'In the south'],
+  ['Which of these is a liquid at room temperature?', 'Cooking oil', 'An ice cube', 'A coin', 'Steam'],
+  ['What do scientists do to make a test fair?', 'Change only one thing at a time', 'Change everything at once', 'Guess the answer', 'Do the test only once'],
+  ['What do we call a careful guess about what will happen in an experiment?', 'A prediction', 'A result', 'A measurement', 'A conclusion']
+])];
+const PUZZLES3 = [
+  () => { const s = rint(1, 6), seq = [s]; for (let k = 1; k < 5; k++) seq.push(seq[k - 1] + k); const a = seq[4] + 5; return mc(`What comes next?  ${seq.join(', ')}, ?`, a, near(a, [1, 2, 3]), 'Add 1, then 2, then 3, then 4, then 5.'); },
+  () => { const s = pick([1, 2]), seq = [s, s * 3, s * 9, s * 27]; return mc(`What comes next?  ${seq.join(', ')}, ?`, s * 81, [s * 54, s * 30, s * 36], 'Each number is 3 times the one before.'); },
+  () => { const n = rint(4, 15); return num(`I am thinking of a number. I double it and get ${n * 2}. What is my number?`, n, `${n} + ${n} = ${n * 2}`); },
+  () => { const n = rint(5, 30), a = rint(4, 12); return num(`I am thinking of a number. I add ${a} and get ${n + a}. What is my number?`, n, `${n + a} − ${a} = ${n}`); },
+  () => { const n = rint(3, 9), c = pick([10, 20, 5]); return num(`${n} pencils cost ${n * c} cents. How many cents does 1 pencil cost?`, c, `${n * c} ÷ ${n} = ${c}`); },
+  () => { const p = rint(2, 6), b = rint(2, 7); return num(`Mia is number ${p} in a line. There are ${b} people behind her. How many people are in the line?`, p + b, `${p} people up to and including Mia, plus ${b} behind: ${p + b}.`); },
+  bank([
+    ['If A = 1, B = 2 and C = 3, what is C + D?', '7', '6', '5', '8', 'C is 3 and D is 4.'],
+    ['Which number is even and also in the 5 times table?', '20', '15', '25', '12'],
+    ['How many months have names that start with J?', '3', '2', '4', '1', 'January, June and July.'],
+    ['Helmet is to head as glove is to ___', 'hand', 'foot', 'arm', 'finger'],
+    ['Page is to book as petal is to ___', 'flower', 'leaf', 'garden', 'stem'],
+    ['Tall is to short as wide is to ___', 'narrow', 'long', 'thin', 'big'],
+    ['Monday is to Tuesday as March is to ___', 'April', 'February', 'May', 'Wednesday'],
+    ['Which one is the odd one out?', '9', '4', '8', '12', '9 is not in the 4 times table.'],
+    ['Which one is the odd one out?', 'whale', 'shark', 'tuna', 'salmon', 'A whale is a mammal. The others are fish.'],
+    ['Which one is the odd one out?', 'Africa', 'India', 'Japan', 'France', 'Africa is a continent. The others are countries.'],
+    ['Which word can you make from the letters in “PLATE”?', 'PETAL', 'PLANT', 'APPLE', 'PAINT'],
+    ['Zoe is taller than Kim. Kim is taller than Ava. Ava is taller than Lee. Who is second tallest?', 'Kim', 'Zoe', 'Ava', 'Lee'],
+    ['A clock shows 3 o’clock. What time will it show in 90 minutes?', '4:30', '4:00', '3:90', '5:00']
+  ])
+];
+
 /* ════════ subjects ════════ */
 const SUBJECTS = [
-  { id: 'maths', name: 'Maths', icon: '🧮', c: '#8FC7FF', blurb: 'Adding, taking away, halves, money, time, shapes', gens: MATHS },
-  { id: 'english', name: 'English', icon: '📚', c: '#C9B8FF', blurb: 'Spelling, grammar, punctuation, word meanings', gens: ENGLISH },
-  { id: 'geo', name: 'Geography', icon: '🌏', c: '#8FE0D2', blurb: 'Australia, capitals, continents, oceans', gens: GEO },
+  { id: 'maths', name: 'Maths', icon: '🧮', c: '#8FC7FF', blurb: 'Adding, taking away, halves, money, time, shapes', gens: MATHS, y3: MATHS3 },
+  { id: 'english', name: 'English', icon: '📚', c: '#C9B8FF', blurb: 'Spelling, grammar, contractions, punctuation, word meanings', gens: ENGLISH, y3: ENGLISH3 },
+  { id: 'geo', name: 'Geography', icon: '🌏', c: '#8FE0D2', blurb: 'Australia, capitals, continents, oceans', gens: GEO, y3: GEO3 },
   { id: 'flags', name: 'Flags', icon: '🚩', c: '#FFDE7A', blurb: 'Flags of 43 countries', gens: FLAGQ },
-  { id: 'science', name: 'Science', icon: '🔬', c: '#A8E6A1', blurb: 'Space, animals, plants, the body, forces', gens: SCIENCE },
-  { id: 'puzzles', name: 'Puzzles', icon: '🧩', c: '#FFB3DA', blurb: 'Patterns, odd one out, riddles, logic', gens: PUZZLES }
+  { id: 'science', name: 'Science', icon: '🔬', c: '#A8E6A1', blurb: 'Space, animals, plants, the body, forces', gens: SCIENCE, y3: SCIENCE3 },
+  { id: 'puzzles', name: 'Puzzles', icon: '🧩', c: '#FFB3DA', blurb: 'Patterns, odd one out, riddles, logic', gens: PUZZLES, y3: PUZZLES3 }
 ];
 const LEVELS = [[0, 'Rookie'], [30, 'Explorer'], [80, 'Adventurer'], [160, 'Trailblazer'], [300, 'Champion'], [500, 'Legend']];
+const pool = s => store.year === 3 && s.y3 ? [...s.y3, ...s.y3, ...s.y3, ...s.gens] : s.gens;   // Year 3 leans on its own questions, with Year 2 kept as revision
 function makeRound(gens, n = 10) {
   const out = [], seen = new Set(); let guard = 0;
   while (out.length < n && guard++ < 400) {
@@ -544,6 +736,13 @@ function renderHome() {
       <b>Level: ${LEVELS[li][1]}</b>
       <div class="meter" role="img" aria-label="Progress to next level"><i style="width:${Math.max(pct, 3)}%"></i></div>
       <small>${next ? `${next[0] - store.stars} more stars to become ${/^[AE]/.test(next[1]) ? 'an' : 'a'} ${next[1]}` : 'You reached the top level!'}</small>
+    </div>
+    <div class="row">
+      <b style="font-family:var(--font-display);font-size:20px">Questions for</b>
+      <div class="seg" role="group" aria-label="Year level">
+        <button type="button" data-year="2" aria-pressed="${store.year === 2}">Year 2</button>
+        <button type="button" data-year="3" aria-pressed="${store.year === 3}">Year 3</button>
+      </div>
     </div>
     <div class="subjects">
       <button class="card subject feature" type="button" data-go="tables">
@@ -599,7 +798,7 @@ function startRound(kind) {
     if (kind === 'clock') { round.end = Date.now() + 60000; clearInterval(tick); tick = setInterval(clockTick, 200); }
   } else {
     const s = SUBJECTS.find(x => x.id === kind);
-    round = { id: s.id, kind: 'round', name: s.name, qs: makeRound(s.gens), i: 0, score: 0, marks: [], missed: [] };
+    round = { id: s.id, kind: 'round', name: `${s.name} · Year ${store.year}`, qs: makeRound(pool(s)), i: 0, score: 0, marks: [], missed: [] };
   }
   show('quiz'); nextQ();
 }
@@ -692,6 +891,7 @@ document.addEventListener('click', e => {
   if (b.id === 'home-btn') return renderHome();
   if (b.id === 'sound') { store.sound = !store.sound; save(); show(['home', 'tables', 'quiz', 'done'].find(s => !$(s).hidden)); return; }
   if (b.dataset.go) return b.dataset.go === 'tables' ? renderTables() : startRound(b.dataset.go);
+  if (b.dataset.year) { store.year = +b.dataset.year; save(); return renderHome(); }
   if (b.dataset.table) { store.table = +b.dataset.table; save(); return renderTables(); }
   if (b.dataset.play) return startRound(b.dataset.play);
   if (b.dataset.d) return press(b.dataset.d);
