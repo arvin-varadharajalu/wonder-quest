@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wonder quest</title>
-<meta name="claude:search" content="A learning quiz game for a child of about seven. The centrepiece is a times tables trainer with a 12 by 12 grid that colours in as each multiplication fact is mastered, practice rounds with a number pad and a 60 second beat-the-clock mode. Six more subjects give ten-question rounds: maths, English, geography, flags, science and puzzles. Stars and levels are saved on the device. Looks like a graph-paper notebook with bright highlighter colours. Also called a primary school quiz or multiplication practice game.">
+<meta name="claude:search" content="A learning quiz game for a child of about seven. The centrepiece is a times tables trainer where the child picks a table, checks each fact on tap-to-reveal cards and watches a progress bar fill as facts are mastered, plus practice rounds with a number pad and a 60 second beat-the-clock mode. Six more subjects give ten-question rounds: maths, English, geography, flags, science and puzzles. Stars and levels are saved on the device. Looks like a graph-paper notebook with bright highlighter colours. Also called a primary school quiz or multiplication practice game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
@@ -88,18 +88,23 @@ main { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; display: flex;
 
 /* ── times tables ── */
 .tt { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-.grid { display: grid; grid-template-columns: 34px repeat(12, minmax(0, 1fr)); gap: 3px; font-variant-numeric: tabular-nums; }
-.grid span, .grid button { height: 30px; display: grid; place-items: center; border-radius: 6px; font-size: 12px; font-weight: 500; }
-.grid .hd { color: var(--soft); font-size: 11px; }
-.grid button { font-family: var(--font-display); font-weight: 700; font-size: 15px; border: 2px solid var(--ink); background: var(--card); }
-.grid button[aria-pressed="true"] { background: var(--coral); color: #fff; }
-.grid .f { border: 1px solid var(--rule); background: var(--card); color: var(--soft); }
-.grid .f.l1 { background: #FFF1C2; border-color: #F2D675; color: var(--ink); }
-.grid .f.l2 { background: #BFEBCF; border-color: #86D3A2; color: var(--ink); }
-.grid .f.l3 { background: var(--good); border-color: var(--good); color: #fff; }
-.grid .f.sel { outline: 2px solid var(--coral); outline-offset: -1px; }
+.picker { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px 10px; padding-top: 6px; }
+@media (max-width: 520px) { .picker { grid-template-columns: repeat(4, 1fr); } }
+.tb { position: relative; padding: 8px 4px 10px; border-radius: 16px; border: 3px solid var(--ink); background: var(--card); box-shadow: 0 4px 0 var(--ink); display: flex; flex-direction: column; align-items: center; gap: 6px; transition: transform .08s, box-shadow .08s; }
+.tb b { font-family: var(--font-display); font-size: 30px; line-height: 1; }
+.tb .bar { width: 70%; height: 9px; border-radius: 99px; border: 2px solid var(--ink); background: var(--paper); overflow: hidden; }
+.tb .bar i { display: block; height: 100%; background: var(--good); }
+.tb[aria-pressed="true"] { background: var(--coral); color: #fff; transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.tb .tag { position: absolute; top: -11px; right: -6px; background: var(--sun); color: var(--ink); border: 2px solid var(--ink); border-radius: 99px; font: 600 11px var(--font-body); padding: 1px 7px; white-space: nowrap; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, auto); grid-auto-flow: column; gap: 8px 14px; }
+@media (max-width: 460px) { .facts { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; } }
+.fact { display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 12px; border-radius: 12px; border: 2px solid var(--ink); background: var(--card); font-family: var(--font-display); font-weight: 700; font-size: 23px; line-height: 1.2; text-align: left; font-variant-numeric: tabular-nums; }
+.fact .dot { width: 14px; height: 14px; flex: none; border-radius: 50%; border: 2px solid var(--ink); background: var(--card); }
+.fact.l1 .dot { background: #FFE08A; } .fact.l2 .dot { background: #86D3A2; } .fact.l3 .dot { background: var(--good); }
+.fact .an { margin-left: auto; min-width: 58px; text-align: center; padding: 1px 8px; border-radius: 8px; background: var(--paper); color: var(--soft); }
+.fact.open .an { background: var(--sun); color: var(--ink); }
 .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--soft); }
-.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 4px; border: 1px solid var(--rule); }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; margin-right: 4px; border: 1px solid var(--rule); }
 .skip { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.5; margin: 0; }
 .skip small { display: block; font: 400 14px var(--font-body); color: var(--soft); }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
@@ -763,26 +768,33 @@ function renderHome() {
 }
 
 function renderTables() {
-  const t = store.table, sc = tableScore(t);
-  let g = '<span class="hd"></span>' + Array.from({ length: 12 }, (_, i) => `<span class="hd">×${i + 1}</span>`).join('');
-  for (let a = 1; a <= 12; a++) {
-    g += `<button type="button" data-table="${a}" aria-pressed="${a === t}" aria-label="${a} times table">${a}</button>`;
-    for (let b = 1; b <= 12; b++) g += `<span class="f l${lvl(a, b)}${a === t ? ' sel' : ''}">${a * b}</span>`;
-  }
+  const t = store.table, sc = tableScore(t), nu = nextUp();
+  const picker = Array.from({ length: 12 }, (_, k) => { const a = k + 1, done = tableScore(a);
+    return `<button class="tb" type="button" data-table="${a}" aria-pressed="${a === t}" aria-label="${a} times table, ${Math.round(done / 36 * 100)} percent learned">
+      ${done === 36 ? '<span class="tag">★ Done</span>' : a === nu ? '<span class="tag">Next up</span>' : ''}
+      <b>${a}</b><span class="bar"><i style="width:${done / 36 * 100}%"></i></span></button>`; }).join('');
+  const facts = Array.from({ length: 12 }, (_, k) => { const b = k + 1;
+    return `<button class="fact l${lvl(t, b)}" type="button" data-p="${t * b}" aria-label="${t} times ${b}. Tap to show the answer."><span class="dot"></span>${t} × ${b} =<span class="an">?</span></button>`; }).join('');
   $('tables').innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:18px">
     <div class="card tt">
-      <h2>Times tables</h2>
-      <p class="note">Tap a number down the left side to choose a table. Squares turn green as you get them right.</p>
-      <div class="grid">${g}</div>
-      <div class="legend"><span><i style="background:#fff"></i>Not yet</span><span><i style="background:#FFF1C2"></i>Started</span><span><i style="background:#BFEBCF"></i>Nearly</span><span><i style="background:var(--good)"></i>Mastered</span></div>
+      <h2>Pick a times table</h2>
+      <div class="picker">${picker}</div>
+      <p class="note">The green bar fills up as you learn each table.</p>
+    </div>
+    <div class="card tt">
+      <div class="row"><h2 style="flex:1">The ${t} times table</h2><button class="btn small" type="button" id="reveal">Show all answers</button></div>
       <p class="skip">${Array.from({ length: 12 }, (_, i) => t * (i + 1)).join(', ')}
-        <small>Count in ${t}s out loud. You have ${Math.round(sc / 36 * 100)}% of the ${t} times table.</small></p>
+        <small>Count in ${t}s out loud. Then say each answer below before you tap it to check.</small></p>
+      <div class="facts">${facts}</div>
+      <div class="legend"><span><i style="background:#fff;border:2px solid var(--ink)"></i>Not yet</span><span><i style="background:#FFE08A;border:2px solid var(--ink)"></i>Started</span><span><i style="background:#86D3A2;border:2px solid var(--ink)"></i>Nearly</span><span><i style="background:var(--good);border:2px solid var(--ink)"></i>Mastered</span></div>
       <div class="row">
         <button class="btn hot" type="button" data-play="one">Practise the ${t}s</button>
         <button class="btn" type="button" data-play="mix">Mix them up</button>
         <button class="btn go" type="button" data-play="clock">Beat the clock</button>
       </div>
-      <p class="note">Beat the clock: 60 seconds on the tables you have started. Best so far: ${store.clockBest}.</p>
+      <p class="note">You have learned ${Math.round(sc / 36 * 100)}% of the ${t} times table. Beat the clock is 60 seconds on the tables you have started. Best so far: ${store.clockBest}.</p>
+    </div>
     </div>`;
   show('tables');
 }
@@ -879,7 +891,7 @@ function finish() {
       ${missed.length ? `<ul class="missed">${missed.map(q => `<li>${q.big && !q.pattern ? q.big + ' ' : ''}${q.fact ? '' : esc(q.q)} <b>${esc(q.fact ? q.why : q.ans)}</b></li>`).join('')}</ul>` : ''}
       <div class="row" style="justify-content:center">
         <button class="btn go" type="button" id="again">Play again</button>
-        <button class="btn" type="button" id="back">${round.id === 'tables' ? 'Back to the grid' : 'Home'}</button>
+        <button class="btn" type="button" id="back">${round.id === 'tables' ? 'Back to tables' : 'Home'}</button>
       </div>
     </div>`;
   show('done');
@@ -893,6 +905,10 @@ document.addEventListener('click', e => {
   if (b.dataset.go) return b.dataset.go === 'tables' ? renderTables() : startRound(b.dataset.go);
   if (b.dataset.year) { store.year = +b.dataset.year; save(); return renderHome(); }
   if (b.dataset.table) { store.table = +b.dataset.table; save(); return renderTables(); }
+  if (b.dataset.p) { const open = b.classList.toggle('open'); b.querySelector('.an').textContent = open ? b.dataset.p : '?'; return; }
+  if (b.id === 'reveal') { const all = [...document.querySelectorAll('.fact')], open = !all.every(f => f.classList.contains('open'));
+    all.forEach(f => { f.classList.toggle('open', open); f.querySelector('.an').textContent = open ? f.dataset.p : '?'; });
+    b.textContent = open ? 'Hide all answers' : 'Show all answers'; return; }
   if (b.dataset.play) return startRound(b.dataset.play);
   if (b.dataset.d) return press(b.dataset.d);
   if (b.dataset.o !== undefined) return answer(b.dataset.o, b);
