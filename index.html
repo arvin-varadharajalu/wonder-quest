@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wonder quest</title>
-<meta name="claude:search" content="A learning quiz game for a child of about seven. The centrepiece is a times tables trainer where the child picks a table, checks each fact on tap-to-reveal cards and watches a progress bar fill as facts are mastered, plus practice rounds with a number pad and a 60 second beat-the-clock mode. Six more subjects give ten-question rounds: maths, English, geography, flags, science and puzzles. Stars and levels are saved on the device. Looks like a graph-paper notebook with bright highlighter colours. Also called a primary school quiz or multiplication practice game.">
+<meta name="claude:search" content="A learning quiz game for a child of about seven. The centrepiece is a times tables trainer where the child picks a table, checks each fact on tap-to-reveal cards and watches a progress bar fill as facts are mastered, plus practice rounds with a number pad and a 60 second beat-the-clock mode. Eight more subjects (maths, English, geography, flags, science, technology, our world and puzzles) each start with interactive illustrated lessons, such as tappable maps of the world and Australia, a clock with moving hands, the human body, a coding robot, how a bank works and how parliament works, followed by ten-question quiz rounds. A wrong answer shows a picture that explains it. Stars and levels are saved on the device. Looks like a graph-paper notebook with bright highlighter colours. Also called a primary school quiz or multiplication practice game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
@@ -109,6 +109,56 @@ main { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; display: flex;
 .skip small { display: block; font: 400 14px var(--font-body); color: var(--soft); }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
+/* ── lessons and teaching pictures ── */
+.lesson, .lesson-body { display: flex; flex-direction: column; gap: 14px; }
+.lesson { padding: 16px; }
+.lead { margin: 0; }
+.figwrap { border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; background: #fff; width: 100%; }
+.figwrap svg, .illu svg { display: block; width: 100%; height: auto; }
+.figwrap.narrow { max-width: 430px; margin: 0 auto; }
+.figwrap.tall { max-width: 300px; margin: 0 auto; }
+.figwrap.wide { overflow-x: auto; }
+.figwrap.wide svg { min-width: 900px; }
+.figwrap.wide svg.solar { min-width: 560px; }
+.figwrap.left { border: 0; background: none; overflow: visible; }
+.info { background: var(--paper); border-radius: 12px; padding: 10px 14px; min-height: 66px; }
+.info > b:first-child { display: block; font-family: var(--font-display); font-size: 21px; line-height: 1.2; }
+.map path, [data-slice], .hot { cursor: pointer; }
+.map .lab { font: 700 21px var(--font-display); text-anchor: middle; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.map .sea { font: italic 500 15px var(--font-body); fill: #3B6EA5; text-anchor: middle; pointer-events: none; }
+.map .sea.on { fill: var(--bad); font-weight: 600; font-size: 21px; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.cap { font: 600 14px var(--font-body); fill: var(--ink); }
+.map .cap { paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; font-size: 15px; }
+.space .cap { fill: #fff; font-size: 12px; }
+.num { font: 700 17px var(--font-display); text-anchor: middle; fill: var(--ink); }
+.min { font: 500 9px var(--font-body); text-anchor: middle; fill: var(--soft); }
+.hot.on { filter: drop-shadow(0 0 3px var(--coral)) drop-shadow(0 0 4px var(--coral)); }
+.illu { margin: 10px 0 0; }
+.illu svg { max-width: 540px; border-radius: 10px; }
+.illu .body, .illu .clockface, .illu .pie { max-width: 210px; }
+.illu figcaption { font-size: 15px; margin-top: 6px; }
+.fb .illu figcaption b { display: inline; font: inherit; font-weight: 700; }
+.squeeze { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; font: 700 34px var(--font-display); padding: 12px; }
+.squeeze s { color: var(--bad); }
+.squeeze em { font-style: normal; color: var(--bad); background: var(--sun); border-radius: 6px; padding: 0 5px; }
+.step { display: inline-flex; align-items: center; gap: 8px; }
+.step b { font-family: var(--font-display); font-size: 19px; min-width: 96px; text-align: center; }
+.slide { display: flex; gap: 10px; align-items: center; font-weight: 600; }
+.slide input { flex: 1; height: 34px; accent-color: var(--coral); }
+.flaggrid { display: flex; flex-wrap: wrap; gap: 4px; }
+.flagbtn { font-size: 34px; line-height: 1; padding: 4px 6px; border-radius: 10px; border: 2px solid transparent; }
+.flagbtn.on { border-color: var(--ink); background: var(--sun); }
+.maze { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; max-width: 320px; width: 100%; margin: 0 auto; }
+.maze span { aspect-ratio: 1; background: #fff; border: 2px solid var(--ink); border-radius: 8px; display: grid; place-items: center; font-size: 30px; line-height: 1; }
+.prog { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; align-items: center; }
+.prog i { font: 700 22px var(--font-display); font-style: normal; width: 36px; height: 36px; display: grid; place-items: center; background: var(--sun); border: 2px solid var(--ink); border-radius: 8px; }
+.rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.rule { display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; padding: 12px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; }
+.rule span { font-size: 40px; line-height: 1.1; }
+.rule.on { background: var(--good-bg); }
+.lesson .btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+h2.sec { font-size: 24px; }
+
 /* ── quiz ── */
 .quiz { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
 .dots { display: flex; gap: 6px; flex: 1; }
@@ -171,10 +221,15 @@ main { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; display: flex;
 
   <section id="home"></section>
   <section id="tables" hidden></section>
+  <section id="subject" hidden></section>
+  <section id="lesson" hidden></section>
   <section id="quiz" hidden></section>
   <section id="done" hidden></section>
 </main>
 
+<script src="maps.js"></script>
+<script src="lessons.js"></script>
+<script src="lessons2.js"></script>
 <script>
 /* ════════ helpers ════════ */
 const $ = id => document.getElementById(id);
@@ -193,11 +248,11 @@ const near = (ans, steps = [1, 2, 3, 5, 10]) => {
   while (s.size < 3 && guard++ < 200) { const v = ans + pick(steps) * pick([-1, 1]); if (v >= 0 && v !== ans) s.add(v); }
   return [...s];
 };
-const bank = rows => () => { const r = pick(rows); return mc(r[0], r[1], r.slice(2, 5), r[5]); };
+const bank = rows => () => { const r = pick(rows); return mc(r[0], r[1], r.slice(2, 5), r[5], TEACH[r[0]] && { teach: TEACH[r[0]] }); };
 
 /* ════════ saved progress (this device only) ════════ */
 const KEY = 'wonder-quest-v1';
-let store = { stars: 0, subj: {}, facts: {}, clockBest: 0, sound: true, table: 2, year: 2 };
+let store = { stars: 0, subj: {}, facts: {}, clockBest: 0, sound: true, table: 2, year: 2, seen: {} };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') store = { ...store, ...s }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
 
@@ -258,10 +313,10 @@ const MATHS = [
   () => { const a = rint(20, 99), b = rint(3, a - 5 > 40 ? 40 : a - 5); return num(`${a} − ${b} =`, a - b, null, { eq: true }); },
   () => { const b = rint(3, 9), t = rint(11, 20); return num(`▢ + ${b} = ${t}`, t - b, `${t - b} + ${b} = ${t}`, { eq: true }); },
   () => { const n = rint(6, 50); return num(`What is double ${n}?`, n * 2, `${n} + ${n} = ${n * 2}`); },
-  () => { const n = rint(4, 40) * 2; return num(`What is half of ${n}?`, n / 2, `${n / 2} + ${n / 2} = ${n}`); },
-  () => { const n = rint(2, 9) * 4; return num(`What is a quarter of ${n}?`, n / 4, `Split ${n} into 4 equal groups: ${n / 4} in each.`); },
-  () => { const n = rint(21, 98); return num(`How many tens are in ${n}?`, Math.floor(n / 10), `${n} is ${Math.floor(n / 10)} tens and ${n % 10} ones.`); },
-  () => { const n = rint(120, 989); return num(`How many hundreds are in ${n}?`, Math.floor(n / 100), `${n} has ${Math.floor(n / 100)} hundreds.`); },
+  () => { const n = rint(4, 40) * 2; return num(`What is half of ${n}?`, n / 2, `${n / 2} + ${n / 2} = ${n}`, { teach: { t: 'frac', d: 2, n } }); },
+  () => { const n = rint(2, 9) * 4; return num(`What is a quarter of ${n}?`, n / 4, `Split ${n} into 4 equal groups: ${n / 4} in each.`, { teach: { t: 'frac', d: 4, n } }); },
+  () => { const n = rint(21, 98); return num(`How many tens are in ${n}?`, Math.floor(n / 10), `${n} is ${Math.floor(n / 10)} tens and ${n % 10} ones.`, { teach: { t: 'blocks', n } }); },
+  () => { const n = rint(120, 989); return num(`How many hundreds are in ${n}?`, Math.floor(n / 100), `${n} has ${Math.floor(n / 100)} hundreds.`, { teach: { t: 'blocks', n } }); },
   () => { const n = rint(15, 189), d = pick([10, 100]), up = R(2); return num(`What is ${d} ${up ? 'more' : 'less'} than ${n + 100}?`, n + 100 + (up ? d : -d)); },
   () => { const step = pick([2, 3, 5, 10, 4]), s = rint(1, 20), seq = [0, 1, 2, 3].map(k => s + k * step); return num(`What comes next?  ${seq.join(', ')}, ▢`, s + 4 * step, `The numbers go up by ${step} each time.`); },
   () => { const step = pick([2, 5, 10]), s = rint(50, 99), seq = [0, 1, 2, 3].map(k => s - k * step); return num(`What comes next?  ${seq.join(', ')}, ▢`, s - 4 * step, `The numbers go down by ${step} each time.`); },
@@ -270,7 +325,7 @@ const MATHS = [
   () => { const o = rint(5, 49) * 2 + 1, w = new Set(); while (w.size < 3) w.add(rint(5, 49) * 2); return mc('Which number is odd?', o, [...w], 'Odd numbers end in 1, 3, 5, 7 or 9.'); },
   () => { const cost = rint(2, 9), paid = pick([10, 20]); return num(`A toy costs $${cost}. You pay with a $${paid} note. How many dollars change do you get?`, paid - cost, `$${paid} − $${cost} = $${paid - cost}`); },
   () => { const coins = shuffle([50, 20, 20, 10, 5, 50, 10]).slice(0, 3), t = coins.reduce((a, b) => a + b); return num(`You have coins worth ${coins.join('c, ')}c. How many cents altogether?`, t, coins.join(' + ') + ' = ' + t); },
-  () => { const h = rint(1, 12), k = R(3); const lab = ['half past', 'quarter past', 'quarter to'][k]; const hh = k === 2 ? (h === 1 ? 12 : h - 1) : h; const right = `${hh}:${['30', '15', '45'][k]}`; return mc(`Which clock time is ${lab} ${h}?`, right, others([`${h}:30`, `${h}:15`, `${h}:45`, `${hh}:00`, `${h === 12 ? 1 : h + 1}:30`], right)); },
+  () => { const h = rint(1, 12), k = R(3); const lab = ['half past', 'quarter past', 'quarter to'][k]; const hh = k === 2 ? (h === 1 ? 12 : h - 1) : h; const right = `${hh}:${['30', '15', '45'][k]}`; return mc(`Which clock time is ${lab} ${h}?`, right, others([`${h}:30`, `${h}:15`, `${h}:45`, `${hh}:00`, `${h === 12 ? 1 : h + 1}:30`], right), null, { teach: { t: 'clock', h: hh, m: [30, 15, 45][k] } }); },
   bank([
     ['How many minutes are in one hour?', '60', '30', '100', '24'],
     ['How many minutes are in half an hour?', '30', '15', '50', '60'],
@@ -287,10 +342,10 @@ const MATHS = [
     ['How many millilitres are in one litre?', '1000', '100', '10', '500'],
     ['How many grams are in one kilogram?', '1000', '100', '10', '60']
   ]),
-  () => { const [s, n] = pick(SHAPES); return num(`How many sides does a ${s} have?`, n); },
+  () => { const [s, n] = pick(SHAPES); return num(`How many sides does a ${s} have?`, n, null, { teach: { t: 'shape', n, name: s } }); },
   // multiplication and sharing as stories
-  () => { const g = rint(2, 6), e = pick([2, 3, 4, 5, 10]), [c, t] = pick(THINGS); return num(`${pick(NAMES)} has ${g} ${c} with ${e} ${t} in each. How many ${t} altogether?`, g * e, `${g} groups of ${e} is ${g} × ${e} = ${g * e}`); },
-  () => { const f = rint(2, 5), e = rint(2, 6), [, t] = pick(THINGS); return num(`${f * e} ${t} are shared equally between ${f} friends. How many does each friend get?`, e, `${f * e} ÷ ${f} = ${e}, because ${f} × ${e} = ${f * e}`); },
+  () => { const g = rint(2, 6), e = pick([2, 3, 4, 5, 10]), [c, t] = pick(THINGS); return num(`${pick(NAMES)} has ${g} ${c} with ${e} ${t} in each. How many ${t} altogether?`, g * e, `${g} groups of ${e} is ${g} × ${e} = ${g * e}`, { teach: { t: 'array', a: g, b: e } }); },
+  () => { const f = rint(2, 5), e = rint(2, 6), [, t] = pick(THINGS); return num(`${f * e} ${t} are shared equally between ${f} friends. How many does each friend get?`, e, `${f * e} ÷ ${f} = ${e}, because ${f} × ${e} = ${f * e}`, { teach: { t: 'array', a: f, b: e } }); },
   () => { const a = rint(8, 30), b = rint(4, 20), n = pick(NAMES); return num(`${n} had ${a + b} stickers and gave away ${b}. How many are left?`, a, `${a + b} − ${b} = ${a}`); }
 ];
 
@@ -340,8 +395,8 @@ const CONTR = [
 ];
 const ENGLISH = [
   // contractions three ways: shorten it, stretch it back out, and use it in a sentence
-  () => { const w = pick(CONTR); return mc(`What is the short way to write “${w[0]}”?`, w[1], w.slice(2), `The apostrophe goes where letters are left out: ${w[0]} → ${w[1]}.`); },
-  () => { const w = pick(CONTR); return mc(`What does “${w[1]}” stand for?`, w[0], others(CONTR.map(x => x[0]), w[0]), `${w[1]} is short for “${w[0]}”.`); },
+  () => { const w = pick(CONTR); return mc(`What is the short way to write “${w[0]}”?`, w[1], w.slice(2), `The apostrophe goes where letters are left out: ${w[0]} → ${w[1]}.`, { teach: { t: 'contr', full: w[0], short: w[1] } }); },
+  () => { const w = pick(CONTR); return mc(`What does “${w[1]}” stand for?`, w[0], others(CONTR.map(x => x[0]), w[0]), `${w[1]} is short for “${w[0]}”.`, { teach: { t: 'contr', full: w[0], short: w[1] } }); },
   bank([
     ['Choose the right word:  ___ raining outside.', 'It’s', 'Its', 'Its’', 'Is', '“It’s” is short for “it is”.'],
     ['Choose the right word:  ___ my best friend.', 'You’re', 'Your', 'Youre', 'Yore', '“You’re” is short for “you are”.'],
@@ -410,11 +465,11 @@ const CONTS = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'An
 const LANDMARK = [['the Eiffel Tower', 'France'], ['the Great Wall', 'China'], ['the Pyramids of Giza', 'Egypt'], ['the Taj Mahal', 'India'], ['the Statue of Liberty', 'the United States'],
   ['Big Ben', 'the United Kingdom'], ['the Colosseum', 'Italy'], ['the Sydney Opera House', 'Australia'], ['Mount Fuji', 'Japan']];
 const GEO = [
-  () => { const [s, c] = pick(STATES); return mc(`What is the capital city of ${s}?`, c, others(STATES.map(x => x[1]), c)); },
-  () => { const [s, c] = pick(STATES); const nm = x => x.replace(/^the /, ''); return mc(`${c} is the capital city of which part of Australia?`, nm(s), others(STATES.map(x => nm(x[0])), nm(s))); },
-  () => { const [n, c] = pick(CAPITALS); return mc(`What is the capital city of ${n}?`, c, others(CAPITALS.map(x => x[1]), c)); },
-  () => { const [n, c] = pick(CONTINENT); return mc(`Which continent is ${n} in?`, c, others(CONTS, c)); },
-  () => { const [l, c] = pick(LANDMARK); const nm = x => x.replace(/^the /, ''); return mc(`Which country would you visit to see ${l}?`, nm(c), others(LANDMARK.map(x => nm(x[1])), nm(c))); },
+  () => { const [s, c] = pick(STATES); return mc(`What is the capital city of ${s}?`, c, others(STATES.map(x => x[1]), c), null, { teach: { t: 'aus', hi: s.replace(/^the /, '') } }); },
+  () => { const [s, c] = pick(STATES); const nm = x => x.replace(/^the /, ''); return mc(`${c} is the capital city of which part of Australia?`, nm(s), others(STATES.map(x => nm(x[0])), nm(s)), null, { teach: { t: 'aus', hi: nm(s) } }); },
+  () => { const [n, c] = pick(CAPITALS); return mc(`What is the capital city of ${n}?`, c, others(CAPITALS.map(x => x[1]), c), null, { teach: { t: 'world', hi: n.replace(/^the /, '') } }); },
+  () => { const [n, c] = pick(CONTINENT); return mc(`Which continent is ${n} in?`, c, others(CONTS, c), null, { teach: { t: 'world', hi: n } }); },
+  () => { const [l, c] = pick(LANDMARK); const nm = x => x.replace(/^the /, ''); return mc(`Which country would you visit to see ${l}?`, nm(c), others(LANDMARK.map(x => nm(x[1])), nm(c)), null, { teach: { t: 'world', hi: nm(c) } }); },
   bank([
     ['What is the capital city of Australia?', 'Canberra', 'Sydney', 'Melbourne', 'Perth', 'Sydney is the biggest city, but Canberra is the capital.'],
     ['How many states does Australia have?', '6', '5', '7', '8', 'There are 6 states, plus territories such as the Northern Territory and the ACT.'],
@@ -450,9 +505,10 @@ const FLAGS = [['🇦🇺', 'Australia'], ['🇳🇿', 'New Zealand'], ['🇮�
   ['🇳🇱', 'Netherlands'], ['🇸🇪', 'Sweden'], ['🇨🇭', 'Switzerland'], ['🇹🇷', 'Türkiye'], ['🇪🇬', 'Egypt'], ['🇰🇪', 'Kenya'], ['🇲🇽', 'Mexico'], ['🇦🇷', 'Argentina'], ['🇵🇬', 'Papua New Guinea'],
   ['🇫🇯', 'Fiji'], ['🇵🇭', 'Philippines'], ['🇦🇪', 'United Arab Emirates'], ['🇸🇦', 'Saudi Arabia'], ['🇵🇹', 'Portugal'], ['🇯🇲', 'Jamaica'], ['🇳🇬', 'Nigeria'], ['🇺🇦', 'Ukraine']];
 const FLAGQ = [
-  () => { const [f, c] = pick(FLAGS); return mc('Which country flies this flag?', c, others(FLAGS.map(x => x[1]), c), null, { big: f }); },
-  () => { const [f, c] = pick(FLAGS); return mc(`Which flag belongs to ${c}?`, f, others(FLAGS.map(x => x[0]), f), null, { flags: true }); }
+  () => { const [f, c] = pick(FLAGS); return mc('Which country flies this flag?', c, others(FLAGS.map(x => x[1]), c), null, { big: f, teach: { t: 'world', hi: c } }); },
+  () => { const [f, c] = pick(FLAGS); return mc(`Which flag belongs to ${c}?`, f, others(FLAGS.map(x => x[0]), f), null, { flags: true, teach: { t: 'world', hi: c } }); }
 ];
+window.WQ_FLAGS = FLAGS;
 const flagsOK = (() => { try { const c = document.createElement('canvas').getContext('2d'); c.font = '32px sans-serif'; return c.measureText('🇦🇺').width < c.measureText('🇦').width * 1.7; } catch (e) { return true; } })();
 
 /* ════════ science ════════ */
@@ -547,13 +603,13 @@ const MATHS3 = [
     let digits; do { digits = [rint(1, 9), rint(0, 9), rint(0, 9), rint(0, 9)]; digits[idx] = d; } while (digits.filter(x => x === d).length !== 1);
     const val = d * [1000, 100, 10][idx], n = digits.join('');
     return mc(`In the number ${n[0]},${n.slice(1)}, what is the value of the ${d}?`, val, [d * 1000, d * 100, d * 10, d].filter(v => v !== val).slice(0, 3), `The ${d} is in the ${['thousands', 'hundreds', 'tens'][idx]} place.`); },
-  () => { let n; do { n = rint(12, 98); } while (n % 10 === 0); const r = Math.round(n / 10) * 10; return num(`Round ${n} to the nearest 10.`, r, `${n} is between ${Math.floor(n / 10) * 10} and ${Math.floor(n / 10) * 10 + 10}. It is closer to ${r}.`); },
-  () => { let n; do { n = rint(120, 980); } while (n % 100 === 0 || n % 100 === 50); const r = Math.round(n / 100) * 100; return num(`Round ${n} to the nearest 100.`, r); },
-  () => { const a = pick([2, 3, 4, 5, 10]), b = rint(2, 10); return num(`${a * b} ÷ ${a} =`, b, `${a} × ${b} = ${a * b}, so ${a * b} ÷ ${a} = ${b}`, { eq: true }); },
-  () => { const [w, d] = pick([['one third', 3], ['one fifth', 5], ['one tenth', 10], ['one quarter', 4], ['one eighth', 8]]), k = rint(2, 6); return num(`What is ${w} of ${d * k}?`, k, `Split ${d * k} into ${d} equal groups: ${k} in each.`); },
+  () => { let n; do { n = rint(12, 98); } while (n % 10 === 0); const r = Math.round(n / 10) * 10; return num(`Round ${n} to the nearest 10.`, r, `${n} is between ${Math.floor(n / 10) * 10} and ${Math.floor(n / 10) * 10 + 10}. It is closer to ${r}.`, { teach: { t: 'line', n, step: 10 } }); },
+  () => { let n; do { n = rint(120, 980); } while (n % 100 === 0 || n % 100 === 50); const r = Math.round(n / 100) * 100; return num(`Round ${n} to the nearest 100.`, r, null, { teach: { t: 'line', n, step: 100 } }); },
+  () => { const a = pick([2, 3, 4, 5, 10]), b = rint(2, 10); return num(`${a * b} ÷ ${a} =`, b, `${a} × ${b} = ${a * b}, so ${a * b} ÷ ${a} = ${b}`, { eq: true, teach: { t: 'array', a, b } }); },
+  () => { const [w, d] = pick([['one third', 3], ['one fifth', 5], ['one tenth', 10], ['one quarter', 4], ['one eighth', 8]]), k = rint(2, 6); return num(`What is ${w} of ${d * k}?`, k, `Split ${d * k} into ${d} equal groups: ${k} in each.`, { teach: { t: 'frac', d, n: d * k } }); },
   () => { const price = pick([150, 250, 350, 450, 120, 280, 360]), paid = price < 200 ? 200 : 500; const f = c => '$' + (c / 100).toFixed(2); return num(`A drink costs ${f(price)}. You pay ${f(paid)}. How many cents change do you get?`, paid - price, `${f(paid)} − ${f(price)} = ${f(paid - price)}, which is ${paid - price} cents.`); },
   () => { const h = rint(1, 11), m1 = pick([5, 10, 15, 20]), gap = pick([15, 20, 25, 35]); return num(`How many minutes is it from ${h}:${String(m1).padStart(2, '0')} to ${h}:${m1 + gap}?`, gap, `${m1 + gap} − ${m1} = ${gap} minutes`); },
-  () => { const g = rint(2, 5), e = pick([3, 4, 5, 10]), x = rint(2, 9), [c, t] = pick(THINGS); return num(`${pick(NAMES)} has ${g} ${c} with ${e} ${t} in each, and ${x} more ${t} on the table. How many ${t} altogether?`, g * e + x, `${g} × ${e} = ${g * e}, then ${g * e} + ${x} = ${g * e + x}`); },
+  () => { const g = rint(2, 5), e = pick([3, 4, 5, 10]), x = rint(2, 9), [c, t] = pick(THINGS); return num(`${pick(NAMES)} has ${g} ${c} with ${e} ${t} in each, and ${x} more ${t} on the table. How many ${t} altogether?`, g * e + x, `${g} × ${e} = ${g * e}, then ${g * e} + ${x} = ${g * e + x}`, { teach: { t: 'array', a: g, b: e } }); },
   () => { const l = rint(4, 12), w = rint(2, l - 1); return num(`A rectangle is ${l} cm long and ${w} cm wide. How many centimetres is it all the way around?`, 2 * (l + w), `${l} + ${w} + ${l} + ${w} = ${2 * (l + w)} cm. This is called the perimeter.`); },
   () => { const n = rint(1, 8) * 1000 + rint(1, 9) * 100 + rint(0, 9) * 10, d = pick([100, 1000]), up = n + d < 9999 && R(2); return num(`What is ${d} ${up ? 'more' : 'less'} than ${String(n)[0]},${String(n).slice(1)}?`, n + (up ? d : -d)); },
   () => { const h = rint(2, 5); return num(`How many minutes are in ${h} hours?`, h * 60, `${h} × 60 = ${h * 60}`); },
@@ -700,6 +756,114 @@ const PUZZLES3 = [
   ])
 ];
 
+/* ════════ technology ════════ */
+const TECH = [
+  bank([
+    ['What is the “brain” of a computer called?', 'The processor (CPU)', 'The screen', 'The keyboard', 'The mouse'],
+    ['Which of these is an input (it sends information INTO the computer)?', 'Keyboard', 'Screen', 'Speaker', 'Printer'],
+    ['Which of these is an output (it sends information OUT of the computer)?', 'Screen', 'Keyboard', 'Mouse', 'Microphone'],
+    ['Where does a computer keep your photos when it is switched off?', 'Storage', 'The screen', 'The mouse', 'Memory (RAM)'],
+    ['Which part do you use to type words?', 'Keyboard', 'Mouse', 'Screen', 'Speaker'],
+    ['What is coding?', 'Writing instructions for a computer', 'Fixing a broken screen', 'Typing very fast', 'Drawing on a tablet'],
+    ['What is an algorithm?', 'A list of steps to solve a problem', 'A type of computer', 'A computer game', 'A password'],
+    ['What do we call a mistake in a computer program?', 'A bug', 'A byte', 'A pixel', 'A mouse'],
+    ['What does “debugging” mean?', 'Finding and fixing mistakes in code', 'Cleaning the keyboard', 'Turning the computer off', 'Catching insects'],
+    ['In coding, what is a “loop”?', 'Instructions that repeat', 'A broken program', 'A kind of cable', 'A password'],
+    ['What is the internet?', 'Computers all over the world connected together', 'One giant computer in the sky', 'A kind of television', 'A computer game'],
+    ['Which of these is safe to share online?', 'Your favourite colour', 'Your home address', 'Your password', 'The name of your school'],
+    ['What should you do if something online makes you feel worried?', 'Tell a grown-up you trust', 'Keep it a secret', 'Reply to it', 'Click on it to find out more'],
+    ['Who should know your password?', 'Only you and your parents', 'Your best friend', 'Everyone in your class', 'Anyone who asks nicely'],
+    ['Which is the strongest password?', 'Purple!Tiger7Moon', 'password', '12345', 'your own name'],
+    ['What does a robot need so that it knows what to do?', 'Instructions (a program)', 'A snack', 'A friend', 'A window'],
+    ['Deep down, computers use a code made of only two digits. Which two?', '0 and 1', '1 and 2', '5 and 10', '0 and 9', 'This is called binary.'],
+    ['What does Wi-Fi let a device do?', 'Connect to the internet without a cable', 'Charge its battery', 'Take photos', 'Print pages'],
+    ['What is an app?', 'A program that does a job on a phone or tablet', 'A type of battery', 'A computer screen', 'A kind of cable'],
+    ['What is AI (artificial intelligence)?', 'Computer programs that can learn to do tasks that seem smart', 'A robot from space', 'A very fast keyboard', 'A type of screen'],
+    ['What should you do before downloading a new game?', 'Ask a grown-up', 'Download it quickly', 'Type in your address', 'Share your password'],
+    ['What is a pixel?', 'One tiny dot of colour on a screen', 'A small robot', 'A computer virus', 'A kind of mouse'],
+    ['Which is a good habit with screens?', 'Taking regular breaks', 'Using them all night', 'Holding them very close to your eyes', 'Using them while crossing the road'],
+    ['Which is the right order for an algorithm to brush your teeth?', 'Put toothpaste on, brush, rinse', 'Rinse, put toothpaste on, brush', 'Brush, rinse, put toothpaste on', 'Rinse, brush, put toothpaste on'],
+    ['Someone you do not know sends you a message online. What should you do?', 'Do not reply, and tell a grown-up', 'Tell them where you live', 'Send them a photo', 'Meet them at the park']
+  ]),
+  () => { const n = rint(2, 6), m = rint(2, 4), a = pick(['clap', 'jump', 'hop', 'beep']); return num(`A robot runs this code: “Repeat ${n} times: ${Array(m).fill(a).join(', ')}.” How many times does it ${a}?`, n * m, `It does ${m} each time, ${n} times: ${n} × ${m} = ${n * m}. Repeating like this is called a loop.`); },
+  () => { const f = rint(2, 5), b = rint(1, f - 1); return num(`A robot starts on square 0 of a number line. Code: forward ${f}, back ${b}, forward ${f}. Which square does it finish on?`, f - b + f, `0 + ${f} − ${b} + ${f} = ${f - b + f}`); }
+];
+
+/* ════════ our world: money, government, everyday life ════════ */
+const WORLD = [
+  bank([
+    ['Why do people keep money in a bank?', 'To keep it safe', 'To make it disappear', 'Because wallets are not allowed', 'So that nobody can ever use it'],
+    ['What is the extra money a bank pays you for saving called?', 'Interest', 'A fine', 'A tax', 'Change'],
+    ['When a bank lends someone money, what is it called?', 'A loan', 'A gift', 'A prize', 'A refund'],
+    ['If you borrow money from a bank, what must you do?', 'Pay it back, plus a bit extra', 'Keep it forever', 'Hide it', 'Give it to a friend'],
+    ['What is the money used in Australia called?', 'Dollars and cents', 'Pounds and pence', 'Euros', 'Rupees'],
+    ['Which of these is a “need”, not a “want”?', 'Food', 'A new toy', 'Lollies', 'A video game'],
+    ['What does “saving” mean?', 'Keeping money to use later', 'Spending it straight away', 'Giving it all away', 'Losing it'],
+    ['What is a budget?', 'A plan for how to use your money', 'A kind of bank', 'A type of coin', 'A shopping bag'],
+    ['Which Australian coin is worth the most?', '$2', '$1', '50c', '20c'],
+    ['What should you never tell anyone about a bank card?', 'The PIN (secret number)', 'Its colour', 'Its shape', 'Which bank it is from'],
+    ['How do most grown-ups get money?', 'By working at a job', 'From a money tree', 'The bank gives it away', 'By finding it'],
+    ['What does an ATM do?', 'Lets you take cash out of your bank account', 'Prints books', 'Sells stamps', 'Weighs coins'],
+    ['What is tax used for?', 'Things everyone shares, like schools, hospitals and roads', 'Toys for the Prime Minister', 'Filling banks with gold', 'Nothing at all'],
+    ['Where is Australia’s Parliament House?', 'Canberra', 'Sydney', 'Perth', 'Melbourne'],
+    ['What is the leader of the Australian Government called?', 'The Prime Minister', 'The President', 'The Mayor', 'The Premier'],
+    ['What is the leader of a state government, like Western Australia’s, called?', 'The Premier', 'The Prime Minister', 'The President', 'The Captain'],
+    ['How many levels of government does Australia have?', '3', '1', '2', '5', 'Federal, state and local.'],
+    ['Which level of government empties your rubbish bins and looks after local parks?', 'Local council', 'Federal government', 'State government', 'The bank'],
+    ['Which level of government looks after state schools and hospitals?', 'State government', 'Local council', 'Federal government', 'The post office'],
+    ['Which level of government looks after the army and navy?', 'Federal government', 'State government', 'Local council', 'Your school'],
+    ['How old must you be to vote in Australia?', '18', '16', '21', '12'],
+    ['What are the two rooms (houses) of the Australian Parliament?', 'The House of Representatives and the Senate', 'The Red House and the Blue House', 'The Court and the Council', 'The Upper Deck and the Lower Deck'],
+    ['What colour is the Senate room?', 'Red', 'Green', 'Blue', 'Yellow'],
+    ['What colour is the House of Representatives room?', 'Green', 'Red', 'Blue', 'Purple'],
+    ['What is a law?', 'A rule that everyone in the country must follow', 'A kind of tax', 'A type of building', 'A school subject'],
+    ['Who signs a new law to make it official in Australia?', 'The Governor-General', 'The Prime Minister', 'A judge', 'The Premier'],
+    ['What do we call it when people choose their leaders by voting?', 'An election', 'A lottery', 'A parade', 'A census'],
+    ['A country where the people vote for their leaders is called a…', 'democracy', 'company', 'colony', 'kingdom with no voting'],
+    ['Which number do you call in an emergency in Australia?', '000', '911', '123', '999'],
+    ['What should you do before crossing the road?', 'Stop, look both ways and listen', 'Run across quickly', 'Close your eyes', 'Look at a phone'],
+    ['What is recycling?', 'Turning used things into new things', 'Throwing things in the sea', 'Burning rubbish', 'Burying toys'],
+    ['Which drink is the healthiest to have most often?', 'Water', 'Soft drink', 'Cordial', 'An energy drink'],
+    ['About how many hours of sleep does a 7-year-old need each night?', '9 to 11', '4 to 5', '6 to 7', '14 to 16'],
+    ['You find a wallet on the ground. What is the right thing to do?', 'Hand it to a grown-up or the police', 'Keep it', 'Hide it', 'Throw it away'],
+    ['What is a citizen?', 'A person who belongs to a country', 'A kind of city', 'A government building', 'A type of law']
+  ]),
+  () => { const have = pick([10, 20, 50]), cost = rint(3, have - 2), n = pick(NAMES); return num(`${n} has $${have} and buys a book for $${cost}. How many dollars are left?`, have - cost, `$${have} − $${cost} = $${have - cost}`); },
+  () => { const wk = pick([2, 5, 10]), w = rint(3, 9), n = pick(NAMES); return num(`${n} saves $${wk} every week. How many dollars after ${w} weeks?`, wk * w, `${w} × $${wk} = $${wk * w}`, { teach: { t: 'array', a: w, b: wk } }); },
+  () => { const goal = pick([20, 30, 40, 50]), wk = pick([5, 10]); return num(`A toy costs $${goal}. You save $${wk} a week. How many weeks until you can buy it?`, goal / wk, `$${goal} ÷ $${wk} = ${goal / wk} weeks`, { teach: { t: 'array', a: goal / wk, b: wk } }); }
+];
+
+// Teaching pictures for fixed questions, looked up by the question text.
+const TEACH = {
+  'What is the capital city of Australia?': { t: 'aus', hi: 'Australian Capital Territory' }, 'How many states does Australia have?': { t: 'aus' },
+  'Which is the biggest state in Australia?': { t: 'aus', hi: 'Western Australia' }, 'Which Australian state is an island?': { t: 'aus', hi: 'Tasmania' },
+  'How many continents are there?': { t: 'world', labels: true }, 'Which is the biggest continent?': { t: 'world', cont: 'Asia' }, 'Which is the coldest continent?': { t: 'world', cont: 'Antarctica' },
+  'Which is the biggest ocean?': { t: 'world', ocean: 'Pacific Ocean' }, 'Which ocean is next to Perth?': { t: 'world', ocean: 'Indian Ocean' }, 'How many oceans are there?': { t: 'world', ocean: 'all' },
+  'Which ocean is on the east side of Australia?': { t: 'world', ocean: 'Pacific Ocean' },
+  'The Great Barrier Reef is off the coast of which state?': { t: 'aus', hi: 'Queensland' }, 'Where would you find Uluru?': { t: 'aus', hi: 'Northern Territory' },
+  'Which is the biggest country in the world?': { t: 'world', hi: 'Russia' }, 'Which country is Australia’s closest neighbour to the north?': { t: 'world', hi: 'Papua New Guinea' },
+  'Which of these countries is a near neighbour of Australia?': { t: 'world', hi: 'Indonesia' }, 'Which of these is a territory, not a state?': { t: 'aus', hi: 'Northern Territory' },
+  'Canberra is in which part of Australia?': { t: 'aus', hi: 'Australian Capital Territory' }, 'Which half of the world is Australia in?': { t: 'world', equator: true },
+  'Which line divides the Earth into a northern half and a southern half?': { t: 'world', equator: true }, 'What is the equator?': { t: 'world', equator: true }, 'What is the weather usually like near the equator?': { t: 'world', equator: true },
+  'Which of these towns is in Western Australia?': { t: 'aus', hi: 'Western Australia' }, 'Which state is next to Western Australia?': { t: 'aus', hi: 'South Australia' }, 'Which is the biggest city in Western Australia?': { t: 'aus', hi: 'Western Australia' },
+  'Which country is New Zealand’s nearest big neighbour?': { t: 'world', hi: 'Australia' },
+  'Which planet is closest to the Sun?': { t: 'solar', hi: 'Mercury' }, 'Which is the biggest planet in our solar system?': { t: 'solar', hi: 'Jupiter' }, 'Which planet is called the Red Planet?': { t: 'solar', hi: 'Mars' },
+  'Which planet is famous for its big rings?': { t: 'solar', hi: 'Saturn' }, 'How many planets are in our solar system?': { t: 'solar' }, 'What is the Sun?': { t: 'solar', hi: 'Sun' }, 'What does the Earth travel around?': { t: 'solar', hi: 'Sun' }, 'Which is the biggest?': { t: 'solar', hi: 'Sun' },
+  'At what temperature does water freeze?': { t: 'matter', temp: 0 }, 'At what temperature does water boil?': { t: 'matter', temp: 100 }, 'When ice melts, what does it become?': { t: 'matter', temp: 20 },
+  'Which of these is a gas?': { t: 'matter', temp: 110 }, 'Which of these is a solid?': { t: 'matter', temp: -10 }, 'What is it called when water heats up and turns into a gas?': { t: 'matter', temp: 110 },
+  'What is it called when a liquid turns into a solid?': { t: 'matter', temp: -10 }, 'What is it called when a solid turns into a liquid?': { t: 'matter', temp: 20 },
+  'What do plants need to make their own food?': { t: 'plant', hi: 'leaf' }, 'Which part of a plant takes in water from the soil?': { t: 'plant', hi: 'roots' }, 'Which part of a plant makes food using sunlight?': { t: 'plant', hi: 'leaf' },
+  'Which part of your body pumps blood?': { t: 'body', layer: 'organs', hi: 'heart' }, 'Which part of your body do you use to breathe?': { t: 'body', layer: 'organs', hi: 'lungs' }, 'Which bones protect your brain?': { t: 'body', layer: 'bones', hi: 'skull' },
+  'Which fraction is the biggest?': { t: 'frac', d: 2 }, 'Which fraction is the smallest?': { t: 'frac', d: 10 }, 'How many quarters make one whole?': { t: 'frac', d: 4 }, 'Two quarters are the same as…': { t: 'frac', d: 4 },
+  'What is the “brain” of a computer called?': { t: 'pc', hi: 'cpu' }, 'Which of these is an input (it sends information INTO the computer)?': { t: 'pc', hi: 'keyboard' }, 'Which of these is an output (it sends information OUT of the computer)?': { t: 'pc', hi: 'screen' },
+  'Where does a computer keep your photos when it is switched off?': { t: 'pc', hi: 'storage' }, 'Which part do you use to type words?': { t: 'pc', hi: 'keyboard' },
+  'Why do people keep money in a bank?': { t: 'bank', step: 0 }, 'What is the extra money a bank pays you for saving called?': { t: 'bank', step: 3 }, 'When a bank lends someone money, what is it called?': { t: 'bank', step: 1 }, 'If you borrow money from a bank, what must you do?': { t: 'bank', step: 2 },
+  'Where is Australia’s Parliament House?': { t: 'aus', hi: 'Australian Capital Territory' }, 'What is the leader of the Australian Government called?': { t: 'gov', hi: 'pm' }, 'What are the two rooms (houses) of the Australian Parliament?': { t: 'gov' },
+  'What colour is the Senate room?': { t: 'gov', hi: 'senate' }, 'What colour is the House of Representatives room?': { t: 'gov', hi: 'house' }, 'Who signs a new law to make it official in Australia?': { t: 'gov', hi: 'gg' },
+  'What is the leader of a state government, like Western Australia’s, called?': { t: 'level', k: 'state' }, 'How many levels of government does Australia have?': { t: 'level', k: 'federal' },
+  'Which level of government empties your rubbish bins and looks after local parks?': { t: 'level', k: 'local' }, 'Which level of government looks after state schools and hospitals?': { t: 'level', k: 'state' }, 'Which level of government looks after the army and navy?': { t: 'level', k: 'federal' }
+};
+
 /* ════════ subjects ════════ */
 const SUBJECTS = [
   { id: 'maths', name: 'Maths', icon: '🧮', c: '#8FC7FF', blurb: 'Adding, taking away, halves, money, time, shapes', gens: MATHS, y3: MATHS3 },
@@ -707,6 +871,8 @@ const SUBJECTS = [
   { id: 'geo', name: 'Geography', icon: '🌏', c: '#8FE0D2', blurb: 'Australia, capitals, continents, oceans', gens: GEO, y3: GEO3 },
   { id: 'flags', name: 'Flags', icon: '🚩', c: '#FFDE7A', blurb: 'Flags of 43 countries', gens: FLAGQ },
   { id: 'science', name: 'Science', icon: '🔬', c: '#A8E6A1', blurb: 'Space, animals, plants, the body, forces', gens: SCIENCE, y3: SCIENCE3 },
+  { id: 'tech', name: 'Technology', icon: '💻', c: '#B8C4FF', blurb: 'Computers, coding, the internet, staying safe online', gens: TECH },
+  { id: 'world', name: 'Our world', icon: '🏛️', c: '#FFC9A8', blurb: 'Money and banks, parliament, everyday life skills', gens: WORLD },
   { id: 'puzzles', name: 'Puzzles', icon: '🧩', c: '#FFB3DA', blurb: 'Patterns, odd one out, riddles, logic', gens: PUZZLES, y3: PUZZLES3 }
 ];
 const LEVELS = [[0, 'Rookie'], [30, 'Explorer'], [80, 'Adventurer'], [160, 'Trailblazer'], [300, 'Champion'], [500, 'Legend']];
@@ -721,9 +887,10 @@ function makeRound(gens, n = 10) {
 }
 
 /* ════════ screens ════════ */
+const SCREENS = ['home', 'tables', 'subject', 'lesson', 'quiz', 'done'];
 let round = null;        // the round in play
 function show(id) {
-  for (const s of ['home', 'tables', 'quiz', 'done']) $(s).hidden = s !== id;
+  for (const s of SCREENS) $(s).hidden = s !== id;
   $('home-btn').hidden = id === 'home';
   $('star-count').textContent = store.stars;
   $('sound').textContent = store.sound ? 'Sound on' : 'Sound off';
@@ -768,6 +935,38 @@ function renderHome() {
   show('home');
 }
 
+function renderSubject(id) {
+  const s = SUBJECTS.find(x => x.id === id), ls = LESSONS.filter(l => l.subj === id), st = store.subj[id];
+  $('subject').innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:18px">
+    <h2 class="sec">${s.icon} ${s.name}</h2>
+    ${ls.length ? `<p class="note" style="font-size:16px">Learn first. Open a lesson, tap the pictures and play with them. Then try the quiz.</p>
+    <div class="subjects">${ls.map(l => `
+      <button class="card subject" type="button" data-lesson="${l.id}">
+        <span class="band" style="--c:${s.c}"><span aria-hidden="true">${l.icon}</span><em>${store.seen[l.id] ? '✓ Done' : 'Lesson'}</em></span>
+        <span class="body"><h3>${l.title}</h3><p>${l.blurb}</p></span>
+      </button>`).join('')}</div>` : ''}
+    <div class="card tt">
+      <h2>Quiz time</h2>
+      <p class="note">10 questions for Year ${store.year}.${st ? ` Your best is ${st.best}/10.` : ''} If you get one wrong, a picture will help explain it.</p>
+      <div class="row"><button class="btn go" type="button" data-quiz="${id}">Start the quiz</button></div>
+    </div>
+    </div>`;
+  show('subject');
+}
+function renderLesson(id) {
+  const l = LESSONS.find(x => x.id === id), s = SUBJECTS.find(x => x.id === l.subj);
+  store.seen[id] = 1; save();
+  $('lesson').innerHTML = `
+    <div class="card lesson">
+      <div class="row"><button class="btn small" type="button" data-go="${s.id}">← ${s.name}</button><h2 style="flex:1">${l.title}</h2></div>
+      <div id="lesson-body" class="lesson-body"></div>
+      <div class="row"><button class="btn go" type="button" data-quiz="${s.id}">I’m ready for the quiz</button></div>
+    </div>`;
+  l.mount($('lesson-body'));
+  show('lesson');
+}
+
 function renderTables() {
   const t = store.table, sc = tableScore(t), nu = nextUp();
   const picker = Array.from({ length: 12 }, (_, k) => { const a = k + 1, done = tableScore(a);
@@ -784,6 +983,7 @@ function renderTables() {
       <p class="note">The green bar fills up as you learn each table.</p>
     </div>
     <div class="card tt">
+      <div class="row"><button class="btn small go" type="button" data-lesson="arrays">See how multiplying works</button></div>
       <div class="row"><h2 style="flex:1">The ${t} times table</h2><button class="btn small" type="button" id="reveal">Show all answers</button></div>
       <p class="skip">${Array.from({ length: 12 }, (_, i) => t * (i + 1)).join(', ')}
         <small>Count in ${t}s out loud. Then say each answer below before you tap it to check.</small></p>
@@ -869,7 +1069,7 @@ function answer(given, btn) {
   const line = q.why || (ok ? '' : `The answer is ${q.ans}.`);
   $('fb').innerHTML = `<div class="fb ${ok ? 'right' : 'wrong'}">
       <div><b>${ok ? pick(['Yes!', 'Correct!', 'Well done!', 'Spot on!', 'Brilliant!']) : 'Not quite.'}</b>${esc(ok && !q.why ? '' : line)}${!ok && q.why && !q.why.includes(q.ans) ? ` The answer is ${esc(q.ans)}.` : ''}
-      ${!ok && q.fact ? arrayHtml(...q.fact) : ''}</div>
+      ${!ok && q.fact ? arrayHtml(...q.fact) : ''}${!ok && q.teach ? illustrate(q.teach) : ''}</div>
       <button class="btn go" type="button" id="next">${last ? 'Finish' : 'Next'}</button></div>`;
   $('next').focus({ preventScroll: true });
   $('next').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -892,7 +1092,7 @@ function finish() {
       ${missed.length ? `<ul class="missed">${missed.map(q => `<li>${q.big && !q.pattern ? q.big + ' ' : ''}${q.fact ? '' : esc(q.q)} <b>${esc(q.fact ? q.why : q.ans)}</b></li>`).join('')}</ul>` : ''}
       <div class="row" style="justify-content:center">
         <button class="btn go" type="button" id="again">Play again</button>
-        <button class="btn" type="button" id="back">${round.id === 'tables' ? 'Back to tables' : 'Home'}</button>
+        <button class="btn" type="button" id="back">${round.id === 'tables' ? 'Back to tables' : 'Back to lessons'}</button>
       </div>
     </div>`;
   show('done');
@@ -900,12 +1100,15 @@ function finish() {
 
 /* ════════ wiring ════════ */
 document.addEventListener('click', e => {
+  if (e.target.closest('#lesson-body')) return;      // each lesson handles its own taps
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'home-btn') return renderHome();
   // Reloads the page to pick up the newest version. Stars and progress are saved first, so nothing is lost.
   if (b.id === 'refresh') { save(); try { location.reload(); } catch (e) { renderHome(); } return; }
-  if (b.id === 'sound') { store.sound = !store.sound; save(); show(['home', 'tables', 'quiz', 'done'].find(s => !$(s).hidden)); return; }
-  if (b.dataset.go) return b.dataset.go === 'tables' ? renderTables() : startRound(b.dataset.go);
+  if (b.id === 'sound') { store.sound = !store.sound; save(); show(SCREENS.find(s => !$(s).hidden)); return; }
+  if (b.dataset.go) return b.dataset.go === 'tables' ? renderTables() : renderSubject(b.dataset.go);
+  if (b.dataset.lesson) return renderLesson(b.dataset.lesson);
+  if (b.dataset.quiz) return startRound(b.dataset.quiz);
   if (b.dataset.year) { store.year = +b.dataset.year; save(); return renderHome(); }
   if (b.dataset.table) { store.table = +b.dataset.table; save(); return renderTables(); }
   if (b.dataset.p) { const open = b.classList.toggle('open'); b.querySelector('.an').textContent = open ? b.dataset.p : '?'; return; }
@@ -918,7 +1121,7 @@ document.addEventListener('click', e => {
   if (b.id === 'hear') return speak(current.say);
   if (b.id === 'next') return advance();
   if (b.id === 'again') return startRound(round.id === 'tables' ? round.kind : round.id);
-  if (b.id === 'back') return round.id === 'tables' ? renderTables() : renderHome();
+  if (b.id === 'back') return round.id === 'tables' ? renderTables() : renderSubject(round.id);
 });
 addEventListener('keydown', e => {
   if ($('quiz').hidden || !current) return;
